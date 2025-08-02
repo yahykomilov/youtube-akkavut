@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium YouTube Account Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF0000 0%, #9147FF 100%);
+        }
+        .account-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .stats-item {
+            position: relative;
+        }
+        .stats-item:not(:last-child):after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fab fa-youtube text-red-600 text-3xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">YTAccountMarket</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#features" class="text-gray-900 hover:text-red-600 px-3 py-2 text-sm font-medium">Features</a>
+                    <a href="#account" class="text-gray-900 hover:text-red-600 px-3 py-2 text-sm font-medium">Account Details</a>
+                    <a href="#testimonials" class="text-gray-900 hover:text-red-600 px-3 py-2 text-sm font-medium">Testimonials</a>
+                    <a href="#faq" class="text-gray-900 hover:text-red-600 px-3 py-2 text-sm font-medium">FAQ</a>
+                    <button onclick="openModal()" class="ml-8 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                        Buy Now
+                    </button>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-500">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#features" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-red-600 hover:bg-gray-50">Features</a>
+                <a href="#account" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-red-600 hover:bg-gray-50">Account Details</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-red-600 hover:bg-gray-50">Testimonials</a>
+                <a href="#faq" class="block px-3 py-2 text-base font-medium text-gray-900 hover:text-red-600 hover:bg-gray-50">FAQ</a>
+                <button onclick="openModal()" class="block w-full text-left px-3 py-2 text-base font-medium text-red-600 hover:text-red-800 hover:bg-gray-50">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                    Premium YouTube Account for Sale
+                </h1>
+                <p class="mt-6 max-w-lg mx-auto text-xl">
+                    Monetized account with 100K+ subscribers ready for your content. Start earning from day one!
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <button onclick="openModal()" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-red-600 bg-white hover:bg-gray-100 md:py-4 md:text-lg md:px-10">
+                        Buy Now
+                    </button>
+                    <a href="#account" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-red-700 bg-opacity-60 hover:bg-opacity-70 md:py-4 md:text-lg md:px-10">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <dl class="grid grid-cols-1 gap-8 sm:grid-cols-4 text-center">
+                    <div class="stats-item">
+                        <dt class="text-lg font-medium">
+                            Subscribers
+                        </dt>
+                        <dd class="mt-1 text-3xl font-semibold text-red-400">
+                            128K+
+                        </dd>
+                    </div>
+                    <div class="stats-item">
+                        <dt class="text-lg font-medium">
+                            Total Views
+                        </dt>
+                        <dd class="mt-1 text-3xl font-semibold text-red-400">
+                            12.4M+
+                        </dd>
+                    </div>
+                    <div class="stats-item">
+                        <dt class="text-lg font-medium">
+                            Videos
+                        </dt>
+                        <dd class="mt-1 text-3xl font-semibold text-red-400">
+                            87
+                        </dd>
+                    </div>
+                    <div class="stats-item">
+                        <dt class="text-lg font-medium">
+                            Monetized
+                        </dt>
+                        <dd class="mt-1 text-3xl font-semibold text-red-400">
+                            Yes
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">Features</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Why This Account is Valuable
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    This isn't just any YouTube account - it's a turnkey solution for content creators.
+                </p>
+            </div>
+
+            <div class="mt-10">
+                <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="text-center">
+                        <div class="feature-icon bg-red-100 text-red-600 mx-auto">
+                            <i class="fas fa-check-circle text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Monetization Approved</h3>
+                        <p class="mt-2 text-base text-gray-500">
+                            Already approved for YouTube Partner Program. Start earning immediately.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="feature-icon bg-purple-100 text-purple-600 mx-auto">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Engaged Audience</h3>
+                        <p class="mt-2 text-base text-gray-500">
+                            High engagement rate with 65%+ watch time from subscribers.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                            <i class="fas fa-lock text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Secure Transfer</h3>
+                        <p class="mt-2 text-base text-gray-500">
+                            Full account ownership transfer with secure escrow process.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div class="feature-icon bg-green-100 text-green-600 mx-auto">
+                            <i class="fas fa-chart-line text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-medium text-gray-900">Growth Potential</h3>
+                        <p class="mt-2 text-base text-gray-500">
+                            Consistent monthly growth of 5-8% with minimal content.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Details Section -->
+    <div id="account" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">Account Details</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Complete Account Specifications
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Account Card -->
+                <div class="w-full lg:w-1/2">
+                    <div class="account-card bg-white rounded-lg overflow-hidden shadow-lg">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-2xl font-bold text-gray-900">YouTube Channel Details</h3>
+                                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Active</span>
+                            </div>
+                            <div class="mt-6">
+                                <div class="flex items-center">
+                                    <img src="https://via.placeholder.com/80" alt="Channel Icon" class="w-16 h-16 rounded-full">
+                                    <div class="ml-4">
+                                        <h4 class="text-lg font-semibold">CreativeVibes</h4>
+                                        <p class="text-gray-500">@CreativeVibesOfficial</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-500">Category</p>
+                                    <p class="font-medium">Lifestyle & Creativity</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Created</p>
+                                    <p class="font-medium">March 2018</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Last Video</p>
+                                    <p class="font-medium">2 weeks ago</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Watch Time</p>
+                                    <p class="font-medium">4,000+ hours</p>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <h5 class="font-medium mb-2">Channel Description</h5>
+                                <p class="text-gray-600">
+                                    A creative lifestyle channel featuring DIY projects, home decor ideas, and artistic tutorials. Perfect for creative entrepreneurs looking to expand their audience.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 px-6 py-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-gray-900">$8,999</span>
+                                <button onclick="openModal()" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition">
+                                    Purchase Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Card -->
+                <div class="w-full lg:w-1/2">
+                    <div class="account-card bg-white rounded-lg overflow-hidden shadow-lg h-full">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Analytics Overview</h3>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-medium mb-2">Subscriber Growth (Last 28 Days)</h4>
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <div class="flex justify-between items-end h-32">
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 20%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 35%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 50%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 65%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 80%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 70%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 90%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 75%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 85%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 95%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 100%"></div>
+                                        <div class="w-1/12 bg-red-500 rounded-t" style="height: 110%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                        <span>Week 1</span>
+                                        <span>Week 2</span>
+                                        <span>Week 3</span>
+                                        <span>Week 4</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <p class="text-sm text-gray-500">Avg. View Duration</p>
+                                    <p class="text-xl font-bold">4:32</p>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <p class="text-sm text-gray-500">Watch Time (28d)</p>
+                                    <p class="text-xl font-bold">320K mins</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium mb-2">Top Countries</h4>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <span class="w-8 text-sm text-gray-500">1</span>
+                                        <span class="flex-1">United States</span>
+                                        <span class="text-sm font-medium">42%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-8 text-sm text-gray-500">2</span>
+                                        <span class="flex-1">United Kingdom</span>
+                                        <span class="text-sm font-medium">18%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-8 text-sm text-gray-500">3</span>
+                                        <span class="flex-1">Canada</span>
+                                        <span class="text-sm font-medium">12%</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="w-8 text-sm text-gray-500">4</span>
+                                        <span class="flex-1">Australia</span>
+                                        <span class="text-sm font-medium">8%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div id="testimonials" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">Success Stories</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    What Our Buyers Say
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J.">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Sarah J.</h4>
+                            <p class="text-gray-500">Lifestyle Creator</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">
+                        "Purchasing this account saved me years of work. Within 3 months I was able to grow it to 250K subs and now it's my full-time income. Best investment ever!"
+                    </p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T.">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Michael T.</h4>
+                            <p class="text-gray-500">Marketing Agency</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">
+                        "We bought this account for client promotions. The engagement rates are phenomenal and the transfer process was seamless. Will definitely buy again!"
+                    </p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emma R.">
+                        <div class="ml-4">
+                            <h4 class="font-bold">Emma R.</h4>
+                            <p class="text-gray-500">DIY Content Creator</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">
+                        "The account was exactly as described. The audience is highly engaged with DIY content and I was able to monetize immediately. Support was excellent throughout."
+                    </p>
+                    <div class="mt-4 flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div id="faq" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-red-600 font-semibold tracking-wide uppercase">FAQs</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Frequently Asked Questions
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+                    <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+                        <dl class="sm:divide-y sm:divide-gray-200">
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">
+                                    Is the account transfer safe?
+                                </dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                    Absolutely. We use a secure escrow service to handle the transaction. You'll get full access to the email, password, and recovery options. We provide a 7-day guarantee where we'll assist with any access issues.
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">
+                                    Can I change the channel name and branding?
+                                </dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                    Yes, once the account is transferred to you, you can change all branding elements including channel name, profile picture, banner, and description. We recommend doing this gradually to maintain audience trust.
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">
+                                    What payment methods do you accept?
+                                </dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                    We accept PayPal, bank transfers, and cryptocurrency (BTC, ETH). For amounts over $5,000, we offer installment plans with 50% upfront and 50% after 30 days.
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">
+                                    How long does the transfer process take?
+                                </dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                    Typically 24-48 hours after payment confirmation. We'll guide you through every step including email transfer, password change, and verification setup.
+                                </dd>
+                            </div>
+                            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                                <dt class="text-sm font-medium text-gray-500">
+                                    Do you provide any support after purchase?
+                                </dt>
+                                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                                    Yes, we offer 30 days of free support for any technical issues. For an additional fee, we can provide consulting on content strategy and audience growth based on our experience with the channel.
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Ready to Own This Premium YouTube Account?
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-300 mx-auto">
+                    Limited availability. Secure your purchase today before it's gone.
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <button onclick="openModal()" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-100 md:py-4 md:text-lg md:px-10">
+                        Buy Now
+                    </button>
+                    <a href="#faq" class="flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 md:py-4 md:text-lg md:px-10">
+                        Have Questions?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Company</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-sm hover:text-white">About</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-sm hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Terms</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Resources</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-sm hover:text-white">YouTube Growth Guide</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Monetization Tips</a></li>
+                        <li><a href="#" class="text-sm hover:text-white">Content Strategy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white text-sm font-semibold tracking-wider uppercase">Connect</h3>
+                    <div class="mt-4 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/umar.workoutt/?igsh=ZXExaXplMGlwdWNl#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@Umar__workout." class="text-gray-400 hover:text-white">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-sm">Subscribe to our newsletter</p>
+                      <div class="mt-2 flex">
+  <input id="emailInput" type="email" placeholder="Your email" 
+    class="px-3 py-2 text-sm text-gray-900 rounded-l-md focus:outline-none">
+  <button id="subscribeBtn" 
+    class="bg-red-600 text-white px-3 py-2 text-sm rounded-r-md hover:bg-red-700">
+    Subscribe
+  </button>
+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between">
+                <p class="text-sm text-gray-400">
+                    &copy; 2023 YTAccountMarket. All rights reserved.
+                </p>
+                <p class="text-sm text-gray-400 mt-4 md:mt-0">
+                    This website is not affiliated with YouTube or Google LLC.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div id="modal-backdrop" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div id="modal-content" class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fas fa-shopping-cart text-red-600"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
+                                Purchase YouTube Account
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">
+                                    Complete your purchase of the "CreativeVibes" YouTube account with 128K subscribers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <div class="bg-gray-50 p-4 rounded-md">
+                            <div class="flex justify-between">
+                                <span class="font-medium">Account:</span>
+                                <span>CreativeVibes (128K subs)</span>
+                            </div>
+                            <div class="mt-2 flex justify-between">
+                                <span class="font-medium">Price:</span>
+                                <span class="text-xl font-bold">$8,999</span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="payment-method" class="block text-sm font-medium text-gray-700">Payment Method</label>
+                            <select id="payment-method" name="payment-method" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md">
+                                <option>PayPal</option>
+                                <option>Bank Transfer</option>
+                                <option>Bitcoin</option>
+                                <option>Ethereum</option>
+                                <option>Installment Plan</option>
+                            </select>
+                        </div>
+                        <div class="mt-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Your Email</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm" placeholder="you@example.com">
+                        </div>
+                        <div class="mt-4 flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="terms" name="terms" type="checkbox" class="focus:ring-red-500 h-4 w-4 text-red-600 border-gray-300 rounded">
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <label for="terms" class="font-medium text-gray-700">I agree to the <a href="#" class="text-red-600 hover:text-red-500">terms and conditions</a></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+
+
+<!-- Complete Purchase -->
+<button type="button" onclick="completePurchase()" 
+  class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+  Complete Purchase
+</button>
+
+                    <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="success-modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-green-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="success-modal-title">
+                                Purchase Successful!
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">
+                                    Thank you for your purchase! Our team will contact you within 24 hours to begin the account transfer process. Check your email for confirmation and next steps.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" onclick="closeSuccessModal()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-green-600 text-base font-medium text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Got it!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Modal functions
+        function openModal() {
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function completePurchase() {
+            closeModal();
+            document.getElementById('success-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    
+<div class="mt-2 flex">
+  <input id="emailInput" type="email" placeholder="Your email" 
+    class="px-3 py-2 text-sm text-gray-900 rounded-l-md focus:outline-none">
+  <button id="subscribeBtn" 
+    class="bg-red-600 text-white px-3 py-2 text-sm rounded-r-md hover:bg-red-700">
+    Subscribe
+  </button>
+</div>
+
+<script>
+  // --- Настройки бота (сюда вставь свои данные) ---
+  const botToken = "7955960558:AAE0_bm5d_T0fnn_Xp5pG-QQVnukGmGd3nw"; 
+  const chatId = "6946470602";
+
+  // --- Логика кнопки Subscribe ---
+  document.getElementById("subscribeBtn").addEventListener("click", function() {
+    const email = document.getElementById("emailInput").value.trim();
+
+    if (!email) {
+      alert("Введите email!");
+      return;
+    }
+
+    const message = `📧 Новая подписка:\nEmail: ${email}`;
+    sendToTelegram(message, () => {
+      alert("Email отправлен в Telegram!");
+      document.getElementById("emailInput").value = "";
+    });
+  });
+
+  // --- Логика кнопки Complete Purchase ---
+  function completePurchase() {
+    const message = "✅ Покупка завершена!";
+    sendToTelegram(message, () => {
+      alert("Сообщение о покупке отправлено в Telegram!");
+    });
+  }
+
+  // --- Функция отправки в Telegram ---
+  function sendToTelegram(message, callback) {
+    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+        parse_mode: "HTML"
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      console.log(data);
+      if (callback) callback();
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Ошибка при отправке в Telegram!");
+    });
+  }
+</script>
+
+</body>
+</html>
